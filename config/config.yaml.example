@@ -1,0 +1,16 @@
+google:
+  client_id: "YOUR_CLIENT_ID.apps.googleusercontent.com"
+  client_secret: "YOUR_CLIENT_SECRET"
+  task_list_id: "@default"  # Use "@default" for primary list
+
+taskwarrior:
+  data_location: "~/.task"
+  task_bin: "task"
+  filter:
+    - "+remind"  # Only sync tasks with +remind tag
+
+sync:
+  conflict_strategy: "last_write_wins"  # Options: last_write_wins, google_wins, taskwarrior_wins
+  sync_completed: true
+  max_completed_age_days: 30
+  deleted_tasks_behavior: "delete"  # Options: delete, archive
