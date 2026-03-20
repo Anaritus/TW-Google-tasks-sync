@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yourusername/taskwarrior-google-sync/internal/taskwarrior"
+	"github.com/Anaritus/taskwarrior-google-sync/internal/taskwarrior"
 	"google.golang.org/api/tasks/v1"
 )
 

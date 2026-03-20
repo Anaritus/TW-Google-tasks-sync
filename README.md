@@ -3,6 +3,8 @@
 A bidirectional synchronization tool between Taskwarrior and Google Tasks,
 written in Go.
 
+THIS WHOLE THING IS VIBE CODED. USE AT YOUR OWN RISK.
+
 ## Features
 
 - ✅ Bidirectional sync (Taskwarrior ↔ Google Tasks)
@@ -24,7 +26,7 @@ written in Go.
 ### From Source
 
 ```bash
-git clone https://github.com/yourusername/taskwarrior-google-sync.git
+git clone https://github.com/Anaritus/taskwarrior-google-sync.git
 cd taskwarrior-google-sync
 go build -o tw-gsync ./cmd/tw-gsync
 sudo mv tw-gsync /usr/local/bin/
@@ -32,8 +34,8 @@ sudo mv tw-gsync /usr/local/bin/
 
 ### Binary Download
 
-Download the latest binary from the 
-[releases page](https://github.com/yourusername/taskwarrior-google-sync/releases).
+Download the latest binary from the
+[releases page](https://github.com/Anaritus/taskwarrior-google-sync/releases).
 
 ## Setup
 
@@ -60,6 +62,7 @@ tw-gsync init
 ```
 
 This will:
+
 - Prompt for your Google OAuth credentials
 - Create a configuration file at `~/.config/tw-gsync/config.yaml`
 - Open a browser for Google authentication
@@ -74,6 +77,7 @@ tw-gsync sync
 ```
 
 This performs bidirectional synchronization:
+
 - Creates Google Tasks for new Taskwarrior tasks (matching filter)
 - Updates Google Tasks when Taskwarrior tasks change
 - Imports new Google Tasks into Taskwarrior
@@ -126,34 +130,37 @@ Edit `~/.config/tw-gsync/config.yaml`:
 google:
   client_id: "YOUR_CLIENT_ID.apps.googleusercontent.com"
   client_secret: "YOUR_CLIENT_SECRET"
-  task_list_id: "@default"  # or specific list ID
+  task_list_id: "@default" # or specific list ID
 
 taskwarrior:
   data_location: "~/.task"
   task_bin: "task"
   filter:
-    - "+remind"  # Only sync tasks with +remind tag
+    - "+remind" # Only sync tasks with +remind tag
 
 sync:
-  conflict_strategy: "last_write_wins"  # or google_wins, taskwarrior_wins
+  conflict_strategy: "last_write_wins" # or google_wins, taskwarrior_wins
   sync_completed: true
   max_completed_age_days: 30
-  deleted_tasks_behavior: "delete"  # or archive
+  deleted_tasks_behavior: "delete" # or archive
 ```
 
 ### Filter Examples
 
 Sync only tasks with specific tag:
+
 ```yaml
 filter: ["+remind"]
 ```
 
 Sync tasks from specific project:
+
 ```yaml
 filter: ["project:work"]
 ```
 
 Sync multiple criteria:
+
 ```yaml
 filter: ["+remind", "project:personal"]
 ```
@@ -166,17 +173,17 @@ filter: ["+remind", "project:personal"]
 
 ## Field Mapping
 
-| Taskwarrior | Google Tasks | Notes |
-|-------------|--------------|-------|
-| `description` | `title` | Task title |
-| `due` | `due` | Due date (RFC 3339) |
-| `status` | `status` + `completed` | pending/completed |
-| `uuid` | Stored in `notes` | Internal tracking |
-| `project` | Stored in `notes` | Project metadata |
-| `tags` | Stored in `notes` | Tag list |
-| `priority` | Stored in `notes` | H/M/L priority |
-| `annotations` | Appended to `notes` | With timestamps |
-| `recur` | N/A | See recurring tasks |
+| Taskwarrior   | Google Tasks           | Notes               |
+| ------------- | ---------------------- | ------------------- |
+| `description` | `title`                | Task title          |
+| `due`         | `due`                  | Due date (RFC 3339) |
+| `status`      | `status` + `completed` | pending/completed   |
+| `uuid`        | Stored in `notes`      | Internal tracking   |
+| `project`     | Stored in `notes`      | Project metadata    |
+| `tags`        | Stored in `notes`      | Tag list            |
+| `priority`    | Stored in `notes`      | H/M/L priority      |
+| `annotations` | Appended to `notes`    | With timestamps     |
+| `recur`       | N/A                    | See recurring tasks |
 
 ## Recurring Tasks
 

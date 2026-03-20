@@ -6,9 +6,9 @@ import (
 	"log"
 	"time"
 
-	"github.com/yourusername/taskwarrior-google-sync/internal/gtasks"
-	"github.com/yourusername/taskwarrior-google-sync/internal/storage"
-	"github.com/yourusername/taskwarrior-google-sync/internal/taskwarrior"
+	"github.com/Anaritus/taskwarrior-google-sync/internal/gtasks"
+	"github.com/Anaritus/taskwarrior-google-sync/internal/storage"
+	"github.com/Anaritus/taskwarrior-google-sync/internal/taskwarrior"
 	"google.golang.org/api/tasks/v1"
 )
 
